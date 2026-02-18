@@ -29,7 +29,7 @@ def process_img(image, face_detection, blur_value):
     return image
 
 
-# ---------------- Argument Parser ----------------
+# Argument Parser
 parser = argparse.ArgumentParser()
 
 parser.add_argument("--mode", default="webcam")
@@ -40,20 +40,19 @@ args = parser.parse_args()
 mode = args.mode
 
 
-# ---------------- Output Folder ----------------
 output_dir = "output"
 if not os.path.exists(output_dir):
-    os.makedirs(output_dir)
+    os.makedirs(output_dir)    # Making output folder
 
 
-# ---------------- MediaPipe Setup ----------------
+# MediaPipe Setup
 mp_face_detection = mp.solutions.face_detection
 
 with mp_face_detection.FaceDetection(
         model_selection=0,
         min_detection_confidence=0.5) as face_detection:
 
-    # -------- IMAGE MODE --------
+    # Different modes
     if mode == "image":
 
         image = cv.imread(args.filePath)
@@ -65,7 +64,6 @@ with mp_face_detection.FaceDetection(
         print("Output image saved in 'output' folder.")
 
 
-    # -------- VIDEO MODE --------
     elif mode == "video":
 
         cap = cv.VideoCapture(args.filePath)
@@ -97,7 +95,6 @@ with mp_face_detection.FaceDetection(
         print("Output video saved in 'output' folder.")
 
 
-    # -------- WEBCAM MODE --------
     elif mode == "webcam":
 
         cap = cv.VideoCapture(0)
@@ -110,7 +107,7 @@ with mp_face_detection.FaceDetection(
             frame = process_img(frame, face_detection, args.blur)
             cv.imshow("Webcam", frame)
 
-            if cv.waitKey(1) & 0xFF == ord('q'):
+            if cv.waitKey(1) & 0xFF == ord('q'):   #press 'q' to exit
                 break
 
         cap.release()
